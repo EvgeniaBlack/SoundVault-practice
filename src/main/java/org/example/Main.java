@@ -13,6 +13,27 @@ public class Main {
         catalog.add(new Track("Believer", "Imagine Dragons", 204));
 
         System.out.println("\nТекущий каталог треков:");
+        System.out.println("\nТекущий каталог треков:");
+        printCatalog(catalog);
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\nДобавление нового трека:");
+        System.out.print("Введите название трека: ");
+        String title = scanner.nextLine();
+
+        System.out.print("Введите исполнителя: ");
+        String artist = scanner.nextLine();
+
+        System.out.print("Введите длительность (в секундах): ");
+        int duration = scanner.nextInt();
+
+        catalog.add(new Track(title, artist, duration));
+
+        System.out.println("\nОбновлённый каталог треков:");
+        printCatalog(catalog);
+    }
+
+    private static void printCatalog(List<Track> catalog) {
         for (Track track : catalog) {
             System.out.println(" - " + track);
         }
