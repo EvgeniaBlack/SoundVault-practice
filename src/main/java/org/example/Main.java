@@ -38,4 +38,15 @@ public class Main {
             System.out.println(" - " + track);
         }
     }
+
+    private static void printStatistics(List<Track> catalog) {
+        int totalSeconds = 0;
+        for (Track track : catalog) {
+            totalSeconds += track.getDurationInSeconds();
+        }
+        int minutes = totalSeconds / 60;
+        System.out.println("\nСтатистика каталога:");
+        System.out.println("Всего треков: " + catalog.size());
+        System.out.println("Общая длительность (мин): " + minutes);
+    }
 }
