@@ -1,6 +1,7 @@
 package org.example;
 import java.util.*;
 public class Main {
+    private static final int SECONDS_IN_MINUTE = 60;
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Добро пожаловать в каталог треков SoundVault!");
@@ -40,11 +41,15 @@ public class Main {
     }
 
     private static void printStatistics(List<Track> catalog) {
+        if (catalog.isEmpty()) {
+            System.out.println("\nКаталог пуст, статистика недоступна.");
+            return;
+        }
         int totalSeconds = 0;
         for (Track track : catalog) {
             totalSeconds += track.getDurationInSeconds();
         }
-        int minutes = totalSeconds / 60;
+        int minutes = totalSeconds / SECONDS_IN_MINUTE;
         System.out.println("\nСтатистика каталога:");
         System.out.println("Всего треков: " + catalog.size());
         System.out.println("Общая длительность (мин): " + minutes);
